@@ -1,6 +1,6 @@
 // Boost X Daily entry — post lister and validator.
 //
-// Reads POST.json (beside this program), validates that every entry is an
+// Reads POSTS.json (beside this program), validates that every entry is an
 // X / Twitter status URL, and prints a short report of the boost posts
 // entered for the boost-x-daily-20261129-2300 bounty on make.fun.
 //
@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const postFile = join(here, "POST.json");
+const postFile = join(here, "POSTS.json");
 
 function fail(message: string): never {
   console.error(`error: ${message}`);
@@ -22,19 +22,19 @@ let raw: string;
 try {
   raw = readFileSync(postFile, "utf8");
 } catch {
-  fail(`POST.json not found next to main.ts (looked in ${here})`);
+  fail(`POSTS.json not found next to main.ts (looked in ${here})`);
 }
 
 let data: { posts?: unknown; playCode?: unknown };
 try {
   data = JSON.parse(raw);
 } catch {
-  fail("POST.json is not valid JSON");
+  fail("POSTS.json is not valid JSON");
 }
 
 const posts = data.posts;
 if (!Array.isArray(posts) || posts.length === 0) {
-  fail('POST.json must carry a non-empty "posts" array');
+  fail('POSTS.json must carry a non-empty "posts" array');
 }
 
 function isStatusUrl(value: unknown): boolean {
